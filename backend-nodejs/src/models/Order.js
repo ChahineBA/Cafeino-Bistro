@@ -21,6 +21,13 @@ const orderItemSchema = new mongoose.Schema({
     type: Number,
     required: true,
   },
+  // Set when the waiter picked which stock item was sold, e.g. SODA -> Coca Cola.
+  variant: {
+    type: String,
+  },
+  variant_stock_id: {
+    type: String,
+  },
 });
 
 const orderSchema = new mongoose.Schema({
@@ -50,6 +57,17 @@ const orderSchema = new mongoose.Schema({
   notes: {
     type: String,
   },
+  // Orders created before stock tracking existed are never counted against stock.
+  stock_tracked: {
+    type: Boolean,
+    default: false,
+  },
+  // What this order has taken out of stock so far (see services/stockService.js).
+  stock_usage: [{
+    _id: false,
+    stock_item_id: String,
+    amount: Number,
+  }],
 }, {
   timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' },
   toJSON: { virtuals: true },

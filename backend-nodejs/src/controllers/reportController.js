@@ -162,7 +162,8 @@ const getTopProducts = async (req, res) => {
 
   orders.forEach(order => {
     order.items.forEach(item => {
-      const productId = item.product_id;
+      // Brands picked by the waiter (SODA - COCA COLA / FANTA ...) are counted separately.
+      const productId = item.variant_stock_id ? `${item.product_id}|${item.variant_stock_id}` : item.product_id;
       if (!productStats[productId]) {
         productStats[productId] = { name: item.product_name, quantity: 0, revenue: 0 };
       }

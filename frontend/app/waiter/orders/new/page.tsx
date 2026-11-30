@@ -5,11 +5,24 @@ import { useRouter } from 'next/navigation';
 import { useProducts } from '@/hooks/useProducts';
 import { useCreateOrder, useUpdateOrder } from '@/hooks/useOrders';
 import { useReceiptSettings } from '@/hooks/useReceiptSettings';
+import { useStockChoices } from '@/hooks/useStock';
+import { formatStockQuantity } from '@/lib/stock';
 import { buildReceiptHTML, openReceiptWindow } from '@/lib/generateReceipt';
 import { DEFAULT_RECEIPT_SETTINGS } from '@/lib/receiptSettings';
-import { OrderItem } from '@/types';
+import { OrderItem, StockChoiceOption } from '@/types';
 import { Plus, Minus, ShoppingCart, Trash2, Coffee, Check, X, FileText, Croissant, Wine, IceCream, Salad, Cake, UtensilsCrossed, Egg, CupSoda, Dumbbell } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+// One cart line per product, and per brand when the waiter picked one (SODA - COCA COLA, SODA - FANTA).
+const lineKey = (item: Pick<OrderItem, 'product_id' | 'variant_stock_id'>) =>
+  `${item.product_id}|${item.variant_stock_id ?? ''}`;
+
+interface PendingPick {
+  productId: string;
+  name: string;
+  price: number;
+  options: StockChoiceOption[];
+}
 
 export default function NewOrderPage() {
   const router = useRouter();
@@ -18,6 +31,9 @@ export default function NewOrderPage() {
   const updateOrder = useUpdateOrder();
   // Loaded up front so printing can open the receipt window right away (no popup blocking).
   const { data: receiptSettings } = useReceiptSettings();
+  // Products where the waiter picks the brand, e.g. SODA -> Coca Cola / Fanta / Boga.
+  const { data: stockChoices = {} } = useStockChoices();
+  const [picking, setPicking] = useState<PendingPick | null>(null);
 
   const [cart, setCart] = useState<OrderItem[]>([]);
   const [notes, setNotes] = useState('');
@@ -146,8 +162,9 @@ export default function NewOrderPage() {
     };
   };
 
-  const addToCart = (productId: string, productName: string, price: number) => {
-    const existingItem = cart.find(item => item.product_id === productId);
+  const addToCart = (productId: string, productName: string, price: number, choice?: StockChoiceOption) => {
+    const key = lineKey({ product_id: productId, variant_stock_id: choice?.stock_item_id });
+    const existingItem = cart.find(item => lineKey(item) === key);
     
     // Trigger green animation
     setTotalAnimation('green');
@@ -155,22 +172,33 @@ export default function NewOrderPage() {
     
     if (existingItem) {
       setCart(cart.map(item =>
-        item.product_id === productId
+        lineKey(item) === key
           ? { ...item, quantity: item.quantity + 1, subtotal: (item.quantity + 1) * item.unit_price }
           : item
       ));
     } else {
       setCart([...cart, {
         product_id: productId,
-        product_name: productName,
+        product_name: choice ? `${productName} - ${choice.name.toUpperCase()}` : productName,
         quantity: 1,
         unit_price: price,
-        subtotal: price
+        subtotal: price,
+        ...(choice && { variant: choice.name, variant_stock_id: choice.stock_item_id }),
       }]);
     }
   };
 
-  const updateQuantity = (productId: string, delta: number) => {
+  // Asks which brand first when the product has several (SODA), otherwise adds it straight away.
+  const selectProduct = (productId: string, productName: string, price: number) => {
+    const options = stockChoices[productId] ?? [];
+    if (options.length > 1) {
+      setPicking({ productId, name: productName, price, options });
+    } else {
+      addToCart(productId, productName, price, options[0]);
+    }
+  };
+
+  const updateQuantity = (key: string, delta: number) => {
     // Trigger animation based on delta
     if (delta > 0) {
       setTotalAnimation('green');
@@ -181,7 +209,7 @@ export default function NewOrderPage() {
     }
     
     setCart(cart.map(item => {
-      if (item.product_id === productId) {
+      if (lineKey(item) === key) {
         const newQuantity = Math.max(1, item.quantity + delta);
         return { ...item, quantity: newQuantity, subtotal: newQuantity * item.unit_price };
       }
@@ -189,12 +217,12 @@ export default function NewOrderPage() {
     }));
   };
 
-  const removeFromCart = (productId: string) => {
+  const removeFromCart = (key: string) => {
     // Trigger red animation
     setTotalAnimation('red');
     setTimeout(() => setTotalAnimation('normal'), 600);
     
-    setCart(cart.filter(item => item.product_id !== productId));
+    setCart(cart.filter(item => lineKey(item) !== key));
   };
 
   const handleSubmit = async () => {
@@ -483,7 +511,7 @@ export default function NewOrderPage() {
                       transition={{ delay: index * 0.05 }}
                       whileHover={{ y: -8, scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      onClick={() => product.is_available && addToCart(product._id, displayName, product.price)}
+                      onClick={() => product.is_available && selectProduct(product._id, displayName, product.price)}
                       className={`bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all p-6 ${
                         product.is_available ? 'cursor-pointer' : 'opacity-50 cursor-not-allowed'
                       } relative overflow-hidden group`}
@@ -636,7 +664,7 @@ export default function NewOrderPage() {
                       
                       return (
                       <motion.div
-                        key={item.product_id}
+                        key={lineKey(item)}
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -20, height: 0 }}
@@ -662,7 +690,7 @@ export default function NewOrderPage() {
                           <motion.button
                             whileHover={{ scale: 1.2, rotate: 90 }}
                             whileTap={{ scale: 0.9 }}
-                            onClick={() => removeFromCart(item.product_id)}
+                            onClick={() => removeFromCart(lineKey(item))}
                             className="text-red-500 hover:text-red-600 p-1"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -674,7 +702,7 @@ export default function NewOrderPage() {
                             <motion.button
                               whileHover={{ scale: 1.1 }}
                               whileTap={{ scale: 0.9 }}
-                              onClick={() => updateQuantity(item.product_id, -1)}
+                              onClick={() => updateQuantity(lineKey(item), -1)}
                               className="w-8 h-8 bg-white rounded-lg flex items-center justify-center hover:bg-[#F5F5F3] shadow-sm"
                             >
                               <Minus className="w-4 h-4 text-[#C17817]" />
@@ -685,7 +713,7 @@ export default function NewOrderPage() {
                             <motion.button
                               whileHover={{ scale: 1.1 }}
                               whileTap={{ scale: 0.9 }}
-                              onClick={() => updateQuantity(item.product_id, 1)}
+                              onClick={() => updateQuantity(lineKey(item), 1)}
                               className="w-8 h-8 bg-gradient-to-br from-[#C17817] to-[#E8B86D] rounded-lg flex items-center justify-center shadow-lg"
                             >
                               <Plus className="w-4 h-4 text-white" />
@@ -809,6 +837,59 @@ export default function NewOrderPage() {
         )}
       </AnimatePresence>
 
+      {/* Brand picker, e.g. SODA -> Coca Cola / Fanta / Boga */}
+      <AnimatePresence>
+        {picking && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            onClick={() => setPicking(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-8"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-3xl font-bold text-[#1A1614]">Which {picking.name}?</h2>
+                <motion.button
+                  whileHover={{ scale: 1.1, rotate: 90 }}
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => setPicking(null)}
+                  aria-label="Cancel"
+                  className="p-2 hover:bg-red-50 rounded-lg transition-colors"
+                >
+                  <X className="w-6 h-6 text-red-600" />
+                </motion.button>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                {picking.options.map((option) => (
+                  <motion.button
+                    key={option.stock_item_id}
+                    whileHover={{ scale: 1.04, y: -3 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => {
+                      addToCart(picking.productId, picking.name, picking.price, option);
+                      setPicking(null);
+                    }}
+                    className="p-6 rounded-2xl bg-gradient-to-br from-[#C17817] to-[#E8B86D] text-white shadow-xl text-left"
+                  >
+                    <span className="block text-2xl font-bold">{option.name}</span>
+                    <span className={`block text-sm mt-1 ${option.quantity <= 0 ? 'font-bold text-red-100' : 'text-white/80'}`}>
+                      {option.quantity <= 0 ? 'None left in stock' : `${formatStockQuantity(option.quantity, option.unit)} left`}
+                    </span>
+                  </motion.button>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Receipt Modal */}
       <AnimatePresence>
         {showReceiptModal && lastOrder && (
@@ -882,7 +963,7 @@ export default function NewOrderPage() {
                       const displayName = item.product_name.replace(/\s*\[NEW\]\s*/gi, '').trim();
                       return (
                       <motion.div
-                        key={item.product_id}
+                        key={lineKey(item)}
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 }}

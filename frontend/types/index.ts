@@ -3,3 +3,4 @@ export * from './product';
 export * from './order';
 export * from './service';
 export * from './report';
+export * from './stock';

@@ -1,4 +1,5 @@
 const Order = require('../models/Order');
+const { applyOrderStock } = require('../services/stockService');
 const crypto = require('crypto');
 
 const generateOrderNumber = () => {
@@ -27,9 +28,11 @@ const createOrder = async (req, res) => {
     waiter_id: req.user._id.toString(),
     waiter_name: req.user.full_name,
     notes,
+    stock_tracked: true,
   });
 
   const createdOrder = await order.save();
+  await applyOrderStock(createdOrder);
   res.status(201).json(createdOrder);
 };
 
@@ -128,6 +131,7 @@ const updateOrder = async (req, res) => {
     order.notes = notes || order.notes;
 
     const updatedOrder = await order.save();
+    await applyOrderStock(updatedOrder);
     res.json(updatedOrder);
   } else {
     res.status(404).json({ detail: 'Order not found' });
@@ -147,6 +151,7 @@ const cancelOrder = async (req, res) => {
 
     order.status = 'cancelled';
     await order.save();
+    await applyOrderStock(order);
     res.status(204).json({ message: 'Order cancelled' });
   } else {
     res.status(404).json({ detail: 'Order not found' });

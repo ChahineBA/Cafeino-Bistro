@@ -13,6 +13,7 @@ const serviceRoutes = require('./routes/serviceRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const chatbotRoutes = require('./routes/chatbotRoutes');
 const settingsRoutes = require('./routes/settingsRoutes');
+const stockRoutes = require('./routes/stockRoutes');
 
 const app = express();
 
@@ -45,6 +46,7 @@ app.use('/api/services', serviceRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/stock', stockRoutes);
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {

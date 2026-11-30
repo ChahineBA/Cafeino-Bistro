@@ -4,6 +4,9 @@ export interface OrderItem {
   quantity: number;
   unit_price: number;
   subtotal: number;
+  /** Set when the waiter picked which stock item was sold, e.g. SODA -> "Coca Cola". */
+  variant?: string;
+  variant_stock_id?: string;
 }
 
 export interface Order {

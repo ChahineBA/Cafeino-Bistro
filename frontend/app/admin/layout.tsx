@@ -3,7 +3,8 @@
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { useAuth } from '@/contexts/AuthContext';
 import { useActiveService, useClockIn, useClockOut } from '@/hooks/useServices';
-import { Home, Package, BarChart3, Users, LogOut, Coffee, Crown, Bell, Settings, Calendar, Bot, Receipt } from 'lucide-react';
+import { Home, Package, BarChart3, Users, LogOut, Coffee, Crown, Settings, Calendar, Bot, Receipt, Boxes } from 'lucide-react';
+import { StockAlertBell } from '@/components/StockAlertBell';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -26,6 +27,7 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
     { href: '/admin', icon: Home, label: 'Dashboard', gradient: 'from-blue-500 to-blue-600' },
     { href: '/admin/today', icon: Calendar, label: 'Today', gradient: 'from-amber-500 to-amber-600' },
     { href: '/admin/products', icon: Package, label: 'Products', gradient: 'from-purple-500 to-purple-600' },
+    { href: '/admin/stock', icon: Boxes, label: 'Stock', gradient: 'from-sky-500 to-blue-600' },
     { href: '/admin/reports', icon: BarChart3, label: 'Analytics', gradient: 'from-green-500 to-green-600' },
     { href: '/admin/waiters', icon: Users, label: 'Staff', gradient: 'from-orange-500 to-orange-600' },
     { href: '/admin/receipt-settings', icon: Receipt, label: 'Receipts', gradient: 'from-teal-500 to-cyan-600' },
@@ -65,19 +67,8 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
 
             {/* Right Side */}
             <div className="flex items-center gap-3">
-              {/* Notifications */}
-              <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className="relative p-3 rounded-xl hover:bg-white/50 transition-colors"
-              >
-                <Bell className="w-5 h-5 text-[#6B6B63]" />
-                <motion.span
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"
-                />
-              </motion.button>
+              {/* Notifications: low-stock alerts */}
+              <StockAlertBell />
 
               {/* Settings */}
               <motion.button
