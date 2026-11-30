@@ -78,7 +78,7 @@ export default function ReportsPage() {
         {[
           { 
             label: 'Total Revenue', 
-            value: `${(revenueReport?.total_revenue || 0).toFixed(2)} TND`,
+            value: `${(revenueReport?.total_revenue || 0).toFixed(3)} TND`,
             icon: DollarSign,
             gradient: 'from-green-500 to-green-600',
             bgGradient: 'from-green-50 to-green-100'
@@ -92,7 +92,7 @@ export default function ReportsPage() {
           },
           { 
             label: 'Average Order', 
-            value: `${revenueReport?.total_orders ? (revenueReport.total_revenue / revenueReport.total_orders).toFixed(2) : '0.00'} TND`,
+            value: `${revenueReport?.total_orders ? (revenueReport.total_revenue / revenueReport.total_orders).toFixed(3) : '0.000'} TND`,
             icon: TrendingUp,
             gradient: 'from-purple-500 to-purple-600',
             bgGradient: 'from-purple-50 to-purple-100'
@@ -169,7 +169,7 @@ export default function ReportsPage() {
                 boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
                 padding: '12px'
               }}
-              formatter={(value) => [`${Number(value ?? 0).toFixed(2)} TND`, 'Revenue']}
+              formatter={(value) => [`${Number(value ?? 0).toFixed(3)} TND`, 'Revenue']}
               labelFormatter={(label) => format(new Date(label), 'MMM d, yyyy')}
             />
             <Bar 
@@ -222,7 +222,7 @@ export default function ReportsPage() {
                   </div>
                   <div className="text-right">
                     <p className="text-xl font-bold gradient-text">
-                      {waiter.total_revenue.toFixed(2)} TND
+                      {waiter.total_revenue.toFixed(3)} TND
                     </p>
                   </div>
                 </div>
@@ -265,7 +265,7 @@ export default function ReportsPage() {
                     <p className="text-sm text-[#6B6B63]">{product.quantity_sold} sold</p>
                   </div>
                   <p className="text-xl font-bold gradient-text">
-                    {product.revenue.toFixed(2)} TND
+                    {product.revenue.toFixed(3)} TND
                   </p>
                 </div>
               </motion.div>

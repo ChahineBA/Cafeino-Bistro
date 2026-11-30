@@ -31,7 +31,7 @@ export default function AdminDashboard() {
   const stats = [
     { 
       label: "Today's Revenue", 
-      value: `${todayRevenue.toFixed(2)} TND`, 
+      value: `${todayRevenue.toFixed(3)} TND`, 
       icon: DollarSign, 
       gradient: 'from-green-500 to-green-600',
       bgGradient: 'from-green-50 to-green-100',
@@ -49,7 +49,7 @@ export default function AdminDashboard() {
     },
     { 
       label: 'Weekly Revenue', 
-      value: `${(revenueReport?.total_revenue || 0).toFixed(2)} TND`, 
+      value: `${(revenueReport?.total_revenue || 0).toFixed(3)} TND`, 
       icon: TrendingUp, 
       gradient: 'from-purple-500 to-purple-600',
       bgGradient: 'from-purple-50 to-purple-100',
@@ -241,7 +241,7 @@ export default function AdminDashboard() {
                     boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
                     padding: '12px'
                   }}
-                  formatter={(value) => [`${Number(value ?? 0).toFixed(2)} TND`, 'Revenue']}
+                  formatter={(value) => [`${Number(value ?? 0).toFixed(3)} TND`, 'Revenue']}
                   labelFormatter={(label) => format(new Date(label), 'MMM d, yyyy')}
                 />
                 <Area 
@@ -290,7 +290,7 @@ export default function AdminDashboard() {
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-xl font-bold gradient-text">{order.total.toFixed(2)} TND</p>
+                        <p className="text-xl font-bold gradient-text">{order.total.toFixed(3)} TND</p>
                         <span className={`badge badge-${
                           order.status === 'pending' ? 'warning' :
                           order.status === 'completed' ? 'success' : 'error'
@@ -314,7 +314,7 @@ export default function AdminDashboard() {
               </h2>
               <div className="space-y-4">
                 {[
-                  { label: 'Average Order Value', value: `${(todayRevenue / (todayOrders.length || 1)).toFixed(2)} TND`, icon: Target, color: 'from-blue-500 to-blue-600' },
+                  { label: 'Average Order Value', value: `${(todayRevenue / (todayOrders.length || 1)).toFixed(3)} TND`, icon: Target, color: 'from-blue-500 to-blue-600' },
                   { label: 'Orders Per Hour', value: Math.round(todayOrders.length / 8), icon: Zap, color: 'from-orange-500 to-orange-600' },
                   { label: 'Top Performer', value: 'John Doe', icon: Award, color: 'from-purple-500 to-purple-600' },
                 ].map((item, index) => (

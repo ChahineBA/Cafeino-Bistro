@@ -300,7 +300,7 @@ export default function OrdersPage() {
                   <div className="text-right flex items-center gap-4">
                     <div>
                       <p className="text-3xl font-bold text-[#c8956e]">
-                        {order.total.toFixed(2)} TND
+                        {order.total.toFixed(3)} TND
                       </p>
                     </div>
                     <motion.div
@@ -364,12 +364,12 @@ export default function OrdersPage() {
                               <div>
                                 <p className="font-semibold text-[#1A1614]">{item.product_name}</p>
                                 <p className="text-sm text-[#6B6B63]">
-                                  {item.unit_price.toFixed(2)} TND each
+                                  {item.unit_price.toFixed(3)} TND each
                                 </p>
                               </div>
                             </div>
                             <p className="text-lg font-bold text-[#c8956e]">
-                              {item.subtotal.toFixed(2)} TND
+                              {item.subtotal.toFixed(3)} TND
                             </p>
                           </motion.div>
                         ))}

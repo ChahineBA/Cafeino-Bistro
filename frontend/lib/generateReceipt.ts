@@ -33,7 +33,7 @@ const escapeHtml = (value: unknown) =>
 /** Escape, then keep the admin's line breaks. */
 const escapeMultiline = (value: unknown) => escapeHtml(value).replace(/\r?\n/g, '<br>');
 
-const money = (value: unknown) => `${Number(value || 0).toFixed(2)} TND`;
+const money = (value: unknown) => `${Number(value || 0).toFixed(3)} TND`;
 
 const AUTO_PRINT_SCRIPT = `
   <script>
@@ -108,7 +108,7 @@ export const buildReceiptHTML = ({ title, items, total, notes, settings, origin,
     }
     .item-name { flex: 1; padding-right: 5px; }
     .item-qty { width: 30px; text-align: center; }
-    .item-price { width: 72px; text-align: right; }
+    .item-price { width: 84px; text-align: right; }
     .notes-section {
       margin: 10px 0;
       padding: 8px;
@@ -159,7 +159,7 @@ export const buildReceiptHTML = ({ title, items, total, notes, settings, origin,
       <div class="items-header">
         <span style="flex: 1;">ITEM</span>
         <span style="width: 30px; text-align: center;">QTY</span>
-        <span style="width: 72px; text-align: right;">PRICE</span>
+        <span style="width: 84px; text-align: right;">PRICE</span>
       </div>
       ${items.map((item) => `
       <div class="item-row">

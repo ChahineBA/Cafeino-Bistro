@@ -60,7 +60,7 @@ export default function TodayStatsPage() {
       format(new Date(order.created_at), 'HH:mm:ss'),
       order.waiter_name,
       order.items.length,
-      order.total.toFixed(2),
+      order.total.toFixed(3),
       order.status,
       order.notes || ''
     ]);
@@ -78,7 +78,7 @@ export default function TodayStatsPage() {
     csvContent += '\n';
     
     // Add totals row
-    csvContent += `"","","TOTAL","${totalItems}","${totalRevenue.toFixed(2)}","",""\n`;
+    csvContent += `"","","TOTAL","${totalItems}","${totalRevenue.toFixed(3)}","",""\n`;
     
     // Add summary section
     csvContent += '\n';
@@ -87,8 +87,8 @@ export default function TodayStatsPage() {
     csvContent += `"Completed","${stats.completed}"\n`;
     csvContent += `"Pending","${stats.pending}"\n`;
     csvContent += `"Cancelled","${stats.cancelled}"\n`;
-    csvContent += `"Total Revenue","${totalRevenue.toFixed(2)} TND"\n`;
-    csvContent += `"Average Order","${stats.avgOrder.toFixed(2)} TND"\n`;
+    csvContent += `"Total Revenue","${totalRevenue.toFixed(3)} TND"\n`;
+    csvContent += `"Average Order","${stats.avgOrder.toFixed(3)} TND"\n`;
 
     // Create download link
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -105,7 +105,7 @@ export default function TodayStatsPage() {
   const statCards = [
     {
       label: "Today's Revenue",
-      value: `${stats.revenue.toFixed(2)} TND`,
+      value: `${stats.revenue.toFixed(3)} TND`,
       icon: DollarSign,
       gradient: 'from-green-500 to-green-600',
       bgGradient: 'from-green-50 to-green-100',
@@ -121,7 +121,7 @@ export default function TodayStatsPage() {
     },
     {
       label: 'Average Order',
-      value: `${stats.avgOrder.toFixed(2)} TND`,
+      value: `${stats.avgOrder.toFixed(3)} TND`,
       icon: TrendingUp,
       gradient: 'from-purple-500 to-purple-600',
       bgGradient: 'from-purple-50 to-purple-100',
@@ -302,7 +302,7 @@ export default function TodayStatsPage() {
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-bold gradient-text">
-                      {order.total.toFixed(2)} TND
+                      {order.total.toFixed(3)} TND
                     </p>
                   </div>
                 </div>

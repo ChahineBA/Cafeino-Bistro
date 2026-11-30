@@ -557,7 +557,7 @@ export default function NewOrderPage() {
                   
                   <div className="flex items-center justify-between pt-4 border-t border-[#E8E8E5]">
                     <span className="text-3xl font-bold gradient-text">
-                      {product.price.toFixed(2)} TND
+                      {product.price.toFixed(3)} TND
                     </span>
                     {product.is_available ? (
                       <motion.div
@@ -692,7 +692,7 @@ export default function NewOrderPage() {
                             </motion.button>
                           </div>
                           <span className="font-bold text-lg text-[#C17817]">
-                            {item.subtotal.toFixed(2)} TND
+                            {item.subtotal.toFixed(3)} TND
                           </span>
                         </div>
                       </motion.div>
@@ -747,7 +747,7 @@ export default function NewOrderPage() {
                       backgroundClip: totalAnimation === 'normal' ? 'text' : 'unset'
                     }}
                   >
-                    {total.toFixed(2)} TND
+                    {total.toFixed(3)} TND
                   </motion.span>
                 </div>
               </div>
@@ -894,10 +894,10 @@ export default function NewOrderPage() {
                           </div>
                           <div>
                             <p className="font-semibold text-[#1A1614]">{displayName}</p>
-                            <p className="text-sm text-[#6B6B63]">{item.unit_price.toFixed(2)} TND each</p>
+                            <p className="text-sm text-[#6B6B63]">{item.unit_price.toFixed(3)} TND each</p>
                           </div>
                         </div>
-                        <p className="text-xl font-bold text-[#C17817]">{item.subtotal.toFixed(2)} TND</p>
+                        <p className="text-xl font-bold text-[#C17817]">{item.subtotal.toFixed(3)} TND</p>
                       </motion.div>
                     );
                     })}
@@ -916,7 +916,7 @@ export default function NewOrderPage() {
                 <div className="bg-gradient-to-br from-[#C17817]/10 to-[#E8B86D]/10 rounded-xl p-6 mb-6 border-2 border-[#C17817]/30">
                   <div className="flex justify-between items-center">
                     <span className="text-xl font-semibold text-[#1A1614]">Total Amount</span>
-                    <span className="text-4xl font-bold gradient-text">{total.toFixed(2)} TND</span>
+                    <span className="text-4xl font-bold gradient-text">{total.toFixed(3)} TND</span>
                   </div>
                 </div>
 

@@ -311,7 +311,7 @@ export default function ProductsPage() {
                 {/* Footer */}
                 <div className="flex items-center justify-between pt-4 border-t border-[#E8E8E5]">
                   <span className="text-3xl font-bold gradient-text">
-                    {product.price.toFixed(2)} TND
+                    {product.price.toFixed(3)} TND
                   </span>
                   <div className="flex flex-col items-end gap-2">
                     <span className="px-3 py-1 bg-gradient-to-r from-[#7C9885]/20 to-[#9FB5A8]/20 text-[#5A7563] text-xs font-semibold rounded-full">
@@ -409,12 +409,12 @@ export default function ProductsPage() {
                       <label className="block text-sm font-semibold text-[#1A1614] mb-2">Price (TND)</label>
                       <input
                         type="number"
-                        step="0.01"
+                        step="0.001"
                         value={formData.price}
                         onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                         required
                         className="w-full px-4 py-3 bg-white border-2 border-[#e5e5e5] rounded-xl focus:border-[#c8956e] focus:ring-4 focus:ring-[#c8956e]/10 outline-none transition-all text-[#1a1a1a] placeholder:text-[#a0a0a0]"
-                        placeholder="0.00"
+                        placeholder="0.000"
                       />
                     </div>
                   </div>

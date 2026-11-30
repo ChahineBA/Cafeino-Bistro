@@ -79,7 +79,7 @@ export default function WaiterDashboard() {
     },
     { 
       label: 'Revenue Today', 
-      value: `${todayRevenue.toFixed(2)} TND`, 
+      value: `${todayRevenue.toFixed(3)} TND`, 
       icon: TrendingUp, 
       gradient: 'from-green-500 to-green-600',
       bgGradient: 'from-green-50 to-green-100',
@@ -358,7 +358,7 @@ export default function WaiterDashboard() {
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-bold gradient-text">
-                      {order.total.toFixed(2)} TND
+                      {order.total.toFixed(3)} TND
                     </p>
                   </div>
                 </div>
