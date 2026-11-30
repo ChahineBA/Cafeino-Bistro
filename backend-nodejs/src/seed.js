@@ -1,5 +1,5 @@
 /**
- * Creates the default accounts (the same ones as the login page's quick-fill buttons).
+ * Creates the default accounts (the same ones listed in credentials.json at the repo root).
  *
  *   npm run seed
  *

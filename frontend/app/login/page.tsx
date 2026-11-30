@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
-import { Coffee, User, Lock, AlertCircle, Award } from 'lucide-react';
+import { User, Lock, AlertCircle } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -241,61 +241,6 @@ export default function LoginPage() {
                     </svg>
                   </motion.button>
                 </motion.form>
-
-                {/* Demo Credentials */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 }}
-                  className="mt-6 lg:mt-8 pt-5 lg:pt-6 border-t-2 border-[#f0f0f0]"
-                >
-                  <p className="text-xs font-semibold text-[#a0a0a0] mb-3 lg:mb-4 uppercase tracking-wider text-center">
-                    Quick Access
-                  </p>
-                  <div className="space-y-2 lg:space-y-2.5">
-                    <motion.button
-                      type="button"
-                      onClick={() => {
-                        setEmail('admin@cafeino.com');
-                        setPassword('admin123');
-                      }}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="w-full bg-[#fafafa] hover:bg-[#f5f5f5] rounded-xl p-2.5 lg:p-3 text-left transition-all border-2 border-[#f0f0f0] hover:border-[#ec4899]"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 lg:w-10 lg:h-10 bg-gradient-to-br from-[#d4a574] to-[#b8845e] rounded-lg flex items-center justify-center flex-shrink-0">
-                          <Award className="w-4 h-4 lg:w-5 lg:h-5 text-white" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-[#1a1a1a] text-xs lg:text-sm font-bold">Admin</p>
-                          <p className="text-[#6b6b6b] text-[10px] lg:text-xs truncate">admin@cafeino.com</p>
-                        </div>
-                      </div>
-                    </motion.button>
-                    
-                    <motion.button
-                      type="button"
-                      onClick={() => {
-                        setEmail('waiter1@cafeino.com');
-                        setPassword('waiter123');
-                      }}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="w-full bg-[#fafafa] hover:bg-[#f5f5f5] rounded-xl p-2.5 lg:p-3 text-left transition-all border-2 border-[#f0f0f0] hover:border-[#7c8e7e]"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 lg:w-10 lg:h-10 bg-gradient-to-br from-[#7c8e7e] to-[#6a7a6c] rounded-lg flex items-center justify-center flex-shrink-0">
-                          <Coffee className="w-4 h-4 lg:w-5 lg:h-5 text-white" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-[#1a1a1a] text-xs lg:text-sm font-bold">Barista</p>
-                          <p className="text-[#6b6b6b] text-[10px] lg:text-xs truncate">waiter1@cafeino.com</p>
-                        </div>
-                      </div>
-                    </motion.button>
-                  </div>
-                </motion.div>
                 </div>
               </div>
             </div>

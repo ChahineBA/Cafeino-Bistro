@@ -32,6 +32,7 @@ Thumbs.db
 logs/
 
 # Project specific
+credentials.json
 backend/scraped_menu.json
 backend/knowledge_base.json
 backend/test_scraper.py
